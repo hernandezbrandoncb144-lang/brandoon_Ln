@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenguaje Natural con Python</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+        }
+
+        .portada {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .portada h1 {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            color: #6b5b95;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .autor-info {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin-top: 1rem;
+        }
+
+        .autor-info h2 {
+            color: #88b04b;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .autor-info p {
+            color: #6b5b95;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 500;
+        }
+
+        .catalogo {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .catalogo h2 {
+            text-align: center;
+            color: #6b5b95;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            margin-bottom: 3rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card:nth-child(1) .card-image {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+        }
+
+        .card:nth-child(2) .card-image {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .card:nth-child(3) .card-image {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        .card:nth-child(4) .card-image {
+            background: linear-gradient(135deg, #fdcbf1 0%, #e6dee9 100%);
+        }
+
+        .card:nth-child(5) .card-image {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .card:nth-child(6) .card-image {
+            background: linear-gradient(135deg, #c3cfe2 0%, #c3cfe2 100%);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            color: #6b5b95;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .portada {
+                min-height: 90vh;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .catalogo {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="portada">
+        <h1>Lenguaje Natural con Python</h1>
+        <div class="autor-info">
+            <h2>Brandon Gabriel Hernández Hernández</h2>
+            <p>Especialidad de IA del Cbtis144</p>
+        </div>
+    </section>
+
+    <section class="catalogo">
+        <h2>Catálogo de Temas</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-image">🔤</div>
+                <div class="card-content">
+                    <h3>1.-Tokens</h3>
+                    <p>Segmentación de texto en unidades significativas para el procesamiento de lenguaje natural.</p>
+                    <a href="tokens.html">link de prueba</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">📊</div>
+                <div class="card-content">
+                    <h3>Contar Palabras</h3>
+                    <p>Análisis de frecuencia de palabras y conteo de términos en documentos de texto.</p>
+                    <a href="contar palabra.html">link de prueba</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🔄</div>
+                <div class="card-content">
+                    <h3>Bucles For</h3>
+                    <p>Estructuras de iteración para recorrer y procesar elementos de texto de forma eficiente.</p>
+                    <a href="for.html">link de prueba</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">✂️</div>
+                <div class="card-content">
+                    <h3>Eliminar Puntuación</h3>
+                    <p>Limpieza de texto mediante la eliminación de signos de puntuación para análisis más preciso.</p>
+                    <a href="eliminar  puntuacion.html">link de prueba</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">😊</div>
+                <div class="card-content">
+                    <h3>Análisis de Sentimientos</h3>
+                    <p>Detección y clasificación de emociones y opiniones expresadas en texto.</p>
+                    <a href="analisis de sentimiento.html">link de prueba</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">📏</div>
+                <div class="card-content">
+                    <h3>Longitud</h3>
+                    <p>Medición de la extensión de textos, palabras y oraciones para análisis estadístico.</p>
+                    <a href="longitud.html">link de prueba</a>
+                </div>
+            </div>
+             <div class="card">
+                <div class="card-image">🎯</div>
+                <div class="card-content">
+                    <span class="numero"></span>
+                    <h3>Preprocesamiento</h3>
+                     <a href="preprocesamiento.html">link de prueba</a>
+                    <p>Aprende a eliminar signos y realizar un buen texto</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image">🌐</div>
+                <div class="card-content">
+                    <span class="numero"></span>
+                    <h3>Tradución</h3>
+                     <a href="traductor.html">link de prueba</a>
+                    <p>Traduce textos a otros idiomas </p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image">🎯</div>
+                <div class="card-content">
+                    <span class="numero"></span>
+                    <h3>Practica de traductor</h3>
+                     <a href="practicatraductor.html">link de prueba</a>
+                    <p>Traducir oraciones en otros idiomas</p>
+                </div>
+        </div>
+    </section>
+</body>
+</html>
